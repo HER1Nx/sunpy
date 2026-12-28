@@ -6,9 +6,11 @@ import copy
 import matplotlib as mpl
 import numpy as np
 import pytest
+from matplotlib.figure import Figure
 
 import astropy.units as u
 from astropy.tests.helper import assert_quantity_allclose
+from astropy.wcs.wcsapi import SlicedLowLevelWCS
 
 import sunpy.data.test
 import sunpy.map
@@ -151,3 +153,12 @@ def test_set_levels_percent(composite_test_map):
 @figure_test
 def test_peek_composite_map(composite_test_map):
     composite_test_map.peek()
+
+def test_plot_composite_map_non_fits_wcs_axes(composite_test_map, aia171_test_map):
+    sliced_wcs = SlicedLowLevelWCS(aia171_test_map.wcs, np.s_[1:, 1:])
+    ax = Figure().add_subplot(projection=sliced_wcs)
+
+    layers = composite_test_map.plot(axes=ax)
+
+    # One drawn layer for each map in the composite
+    assert len(layers) == 2

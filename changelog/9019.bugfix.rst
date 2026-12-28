@@ -1,1 +1,1 @@
-Fixed `~sunpy.map.GenericMap.plot` crashing when the axes use a WCS that is not a FITS WCS.
+Fixed `sunpy.map.GenericMap.plot` and `sunpy.map.CompositeMap.plot` crashing when the axes use a WCS that is not a FITS WCS.

@@ -516,16 +516,16 @@ def test_degree_map_wcs_resample(carrington_map):
 
 @pytest.mark.parametrize("autoalign", [True, 'mesh'])
 def test_plot_non_fits_wcs_axes(aia171_test_map, autoalign):
-    sliced_wcs = SlicedLowLevelWCS(aia171_test_map.wcs, np.s_[10:, 10:])
+    sliced_wcs = SlicedLowLevelWCS(aia171_test_map.wcs, np.s_[1:, 1:])
     ax = Figure().add_subplot(projection=sliced_wcs)
-    
+
     aia171_test_map.plot(axes=ax, autoalign=autoalign)
     assert ax.coords[0].get_axislabel() == 'Helioprojective Longitude (Solar-X)'
-    # The axes start 10 pixels into the map
-    assert u.allclose(ax.dataLim.min, -10.5)
+    # The axes start 1 pixel into the map
+    assert u.allclose(ax.dataLim.min, -1.5)
 
 def test_non_fits_wcs_plot_warning(aia171_test_map):
-    sliced_wcs = SlicedLowLevelWCS(aia171_test_map.wcs, np.s_[10:, 10:])
+    sliced_wcs = SlicedLowLevelWCS(aia171_test_map.wcs, np.s_[1:, 1:])
     ax = Figure().add_subplot(projection=sliced_wcs)
 
     with pytest.warns(SunpyUserWarning, match='is different from the axes WCS'):
