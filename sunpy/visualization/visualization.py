@@ -37,8 +37,8 @@ def axis_labels_from_ctype(ctype, unit):
 
     Parameters
     ----------
-    ctype : `str`
-        Coordinate type, either a FITS ``CTYPE`` or an APE-14 physical type.
+    ctype : `str`, `None`
+        Coordinate type, either a FITS ``CTYPE`` or an APE-14 physical type. `None` gives an empty label.
     unit : `str`, `None`
         Required unit. If `None` no unit is added to the label.
 
